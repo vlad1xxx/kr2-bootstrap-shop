@@ -9,12 +9,12 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <!-- Bootstrap 5.3.8 и иконки подключены локально (папка vendor/) -->
-  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" vite-ignore>
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css" vite-ignore>
   <!-- Собственные стили подключаются после Bootstrap -->
-  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/custom.css" vite-ignore>
   <!-- Тема ставится до отрисовки, чтобы не было «вспышки» светлой темы -->
-  <script src="js/theme.js"></script>
+  <script src="js/theme.js" vite-ignore></script>
 </head>
 <body>
 
@@ -90,6 +90,7 @@
           <button class="btn btn-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Тёмная тема">
             <i class="bi bi-moon-stars" aria-hidden="true"></i>
           </button>
+          <span data-island="cart-button"><a class="btn btn-icon" href="order.html" aria-label="Корзина" title="Корзина"><i class="bi bi-bag" aria-hidden="true"></i></a></span>
           <a class="btn btn-icon" href="account.html" aria-label="Личный кабинет" title="Личный кабинет">
             <i class="bi bi-person" aria-hidden="true"></i>
           </a>
@@ -174,6 +175,7 @@
             Подходит, даже если вы никогда не занимались спортом.
           </p>
 
+          <div data-island="intro-configurator">
           <div class="d-flex align-items-baseline gap-3 mb-4">
             <span class="price fs-2">2&nbsp;400&nbsp;₽</span>
             <span class="price-old">2&nbsp;800&nbsp;₽</span>
@@ -198,6 +200,7 @@
           <div class="d-grid d-sm-flex gap-2 mb-4">
             <a class="btn btn-primary btn-lg" href="order.html?service=intro">Выбрать дату</a>
             <button class="btn btn-outline-secondary btn-lg" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="intro">Перезвоните мне</button>
+          </div>
           </div>
 
           <div class="alert alert-warning d-flex gap-2 mb-0" role="alert">
@@ -533,7 +536,8 @@
     </div>
   </div>
 
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" vite-ignore></script>
+  <script src="js/main.js" vite-ignore></script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
