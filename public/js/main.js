@@ -7,7 +7,6 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const rub = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
   const params = new URLSearchParams(location.search);
 
   /* ---------- Общие помощники ---------- */
@@ -99,7 +98,6 @@
       const title = form.dataset.successTitle || 'Заявка отправлена';
       let text = (form.dataset.successText || 'Администратор свяжется с вами в течение 15 минут.')
         .replace('{name}', name ? name + ', ' : '');
-      if (form.id === 'orderForm') text += saveBooking(form);
       form.reset();
       form.classList.remove('was-validated');
       form.dispatchEvent(new Event('change'));
@@ -193,120 +191,6 @@
     filter();
   }
 
-  /* ---------- Страница записи: калькулятор и подстановка услуги ---------- */
-  const orderForm = $('#orderForm');
-  if (orderForm) {
-    const service = $('#order-service');
-    const people = $('#order-people');
-    const date = $('#order-date');
-    const rentals = $$('input[name="rental"]', orderForm);
-    const rentalNote = $('#rentalIncluded');
-    const promoInput = $('#order-promo');
-    const promoBtn = $('#promoApply');
-    const promoMsg = $('#promoFeedback');
-    let discount = 0;
-
-    // дата: не раньше сегодняшнего дня
-    const today = new Date();
-    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    date.min = today.toISOString().slice(0, 10);
-
-    if (params.get('service') && $(`option[value="${params.get('service')}"]`, service)) {
-      service.value = params.get('service');
-    }
-
-    $$('[data-step]', orderForm).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = Number(people.value || 1) + Number(btn.dataset.step);
-        people.value = Math.min(Number(people.max), Math.max(Number(people.min), next));
-        update();
-      });
-    });
-
-    promoBtn.addEventListener('click', () => {
-      const code = promoInput.value.trim().toUpperCase();
-      promoInput.classList.remove('is-valid', 'is-invalid');
-      if (code === 'ЗАЦЕП10' || code === 'ZACEP10') {
-        discount = 0.1;
-        promoInput.classList.add('is-valid');
-        promoMsg.className = 'form-text text-success';
-        promoMsg.textContent = 'Промокод применён: скидка 10%.';
-      } else {
-        discount = 0;
-        promoInput.classList.add('is-invalid');
-        promoMsg.className = 'form-text text-danger';
-        promoMsg.textContent = code ? 'Такого промокода нет.' : 'Введите промокод.';
-      }
-      update();
-    });
-
-    function update() {
-      const opt = service.selectedOptions[0];
-      const chosen = Boolean(service.value);
-      const price = Number(opt && opt.dataset.price) || 0;
-      const included = opt && opt.dataset.gear === 'included';
-      const qty = Math.max(1, Number(people.value) || 1);
-
-      rentals.forEach((r) => {
-        r.disabled = included;
-        if (included) r.checked = false;
-      });
-      rentalNote.classList.toggle('d-none', !included);
-
-      const rentalSum = rentals.filter((r) => r.checked).reduce((s, r) => s + Number(r.dataset.price), 0);
-      const subtotal = (price + rentalSum) * qty;
-      const total = subtotal * (1 - discount);
-
-      $('#sumService').textContent = chosen ? opt.textContent.replace(/\s+—.*$/, '') : 'Не выбрано';
-      $('#sumPrice').textContent = chosen ? (price ? rub(price) + ' × ' + qty : 'бесплатно') : '—';
-      $('#sumRental').textContent = rentalSum ? rub(rentalSum * qty) : (included ? 'включено' : '—');
-      $('#sumDiscount').textContent = discount && subtotal ? '−' + rub(subtotal * discount) : '—';
-      $('#sumTotal').textContent = chosen ? rub(total) : '—';
-      $('#sumDate').textContent = date.value
-        ? new Date(date.value + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' })
-          + ($('#order-time').value ? ', ' + $('#order-time').value : '')
-        : '—';
-    }
-
-    orderForm.addEventListener('input', update);
-    orderForm.addEventListener('change', update);
-    orderForm.addEventListener('reset', () => {
-      discount = 0;
-      promoInput.classList.remove('is-valid', 'is-invalid');
-      promoMsg.className = 'form-text';
-      promoMsg.textContent = 'Например, ЗАЦЕП10 — скидка 10% на первое посещение.';
-      setTimeout(update);
-    });
-    update();
-  }
-
-  /* ================= Запись → личный кабинет ================= */
-  // Вызывается из обработчика формы записи до её сброса
-  function saveBooking(form) {
-    const select = form.elements.service;
-    const option = select.selectedOptions[0];
-    const total = $('#sumTotal');
-    const booking = {
-      id: Date.now(),
-      service: option ? option.textContent.replace(/\s+—.*$/, '').trim() : 'Посещение',
-      date: form.elements.date.value,
-      time: form.elements.time.value,
-      people: Math.max(1, Number(form.elements.people.value) || 1),
-      total: total ? total.textContent : '',
-    };
-    store.set('zc-bookings', [...store.get('zc-bookings', []), booking]);
-    // Если человек ещё не входил в кабинет — заводим профиль из данных формы
-    if (!store.get('zc-user', null)) {
-      store.set('zc-user', {
-        name: form.elements.name.value.trim(),
-        phone: form.elements.phone.value.trim(),
-        email: form.elements.email.value.trim(),
-        level: 'новичок', remind: true, news: false,
-      });
-    }
-    return ' Запись появилась в личном кабинете.';
-  }
-
   /* ================= Поиск по сайту ================= */
   // Статический индекс: сайт без сервера, поэтому искать будем по заранее описанным разделам
   const SEARCH_INDEX = [
@@ -315,9 +199,10 @@
     { s: 'Страница', t: 'Абонементы и цены', d: 'Каталог: разовые посещения, абонементы, тренировки, детские секции, прокат', u: 'catalog.html', k: 'цена стоимость прайс', popular: true },
     { s: 'Страница', t: 'Вводное занятие «Первый зацеп»', d: 'Для новичков: 90 минут с инструктором, инструктаж, снаряжение включено — 2 400 ₽', u: 'product.html', k: 'новичкам первый раз', popular: true },
     { s: 'Страница', t: 'Детям и события', d: 'Детские секции, дни рождения, соревнования и календарь событий', u: 'kids.html' },
-    { s: 'Страница', t: 'Запись онлайн', d: 'Форма записи с расчётом стоимости, прокатом и промокодом', u: 'order.html', k: 'записаться бронь бронирование' },
+    { s: 'Страница', t: 'Оформление заказа', d: 'Корзина, выбор дня и времени по загруженности зала, промокод, оплата', u: 'order.html', k: 'записаться бронь бронирование корзина заказ купить' },
+    { s: 'Раздел', t: 'Подбор абонемента', d: 'Четыре вопроса — и расчёт самого выгодного абонемента', u: 'index.html#quiz', k: 'подобрать выбрать абонемент квиз тест какой', popular: true },
     { s: 'Страница', t: 'Контакты', d: 'Адрес, метро «ЦСКА», «Сокол», «Зорге», телефон, часы работы, карта', u: 'contacts.html', k: 'адрес где находится' },
-    { s: 'Страница', t: 'Личный кабинет', d: 'Мои записи, абонемент, история посещений, настройки профиля', u: 'account.html', k: 'профиль вход аккаунт' },
+    { s: 'Страница', t: 'Личный кабинет', d: 'Регистрация и вход, история заказов, избранное, настройки профиля', u: 'account.html', k: 'профиль вход аккаунт регистрация заказы избранное' },
     { s: 'Главная', t: 'Отзывы', d: 'Рейтинг 4,9, отзывы скалолазов и родителей, оставить свой отзыв', u: 'index.html#reviews', k: 'мнения оценка' },
     { s: 'Главная', t: 'Частые вопросы', d: 'Подготовка, что взять с собой, оплата, дети, правила', u: 'index.html#faq', k: 'faq вопросы ответы' },
     { s: 'Главная', t: 'Популярные абонементы', d: 'Разовое посещение, безлимит на месяц, 8 посещений', u: 'index.html#popular' },
@@ -599,137 +484,6 @@
     };
     faqInput.addEventListener('input', applyFaq);
     $$('input[name="faq-cat"]').forEach((radio) => radio.addEventListener('change', applyFaq));
-  }
-
-  /* ================= Личный кабинет ================= */
-  const dashboard = $('#accountDashboard');
-  if (dashboard) {
-    const loginBox = $('#accountLogin');
-    const loginForm = $('#loginForm');
-    const profileForm = $('#profileForm');
-    const formatPhone = (value) => {
-      const d = String(value).replace(/\D/g, '').slice(-10);
-      return d.length === 10 ? `+7 (${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6, 8)}-${d.slice(8)}` : value;
-    };
-    const todayIso = () => {
-      const d = new Date();
-      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-      return d.toISOString().slice(0, 10);
-    };
-    const validate = (form) => {
-      form.classList.add('was-validated');
-      if (form.checkValidity()) return true;
-      const firstInvalid = $(':invalid', form);
-      if (firstInvalid) firstInvalid.focus();
-      return false;
-    };
-
-    const renderBookings = () => {
-      const today = todayIso();
-      const bookings = store.get('zc-bookings', []).slice()
-        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-      const upcoming = bookings.filter((b) => b.date >= today).length;
-      $$('[data-bookings-count]').forEach((el) => { el.textContent = upcoming; });
-      $('#bookingsEmpty').classList.toggle('d-none', bookings.length > 0);
-      $('#bookingsList').innerHTML = bookings.map((b) => {
-        const d = new Date(b.date + 'T00:00');
-        const past = b.date < today;
-        const month = d.toLocaleDateString('ru-RU', { month: 'short' }).replace('.', '');
-        const weekday = d.toLocaleDateString('ru-RU', { weekday: 'long' });
-        const details = [weekday, b.time, `${b.people} ${plural(b.people, ['человек', 'человека', 'человек'])}`, b.total]
-          .filter((x) => x && x !== '—').map(escapeHtml).join(' · ');
-        return `
-          <article class="card border-0 shadow-sm${past ? ' opacity-75' : ''}">
-            <div class="card-body p-3 p-md-4 d-flex align-items-center gap-3">
-              <div class="booking-date" aria-hidden="true"><strong>${d.getDate()}</strong><small>${escapeHtml(month)}</small></div>
-              <div class="flex-grow-1" style="min-width: 0">
-                <h3 class="h6 mb-1">${escapeHtml(b.service)}</h3>
-                <p class="small text-body-secondary mb-0"><span class="visually-hidden">${d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}, </span>${details}</p>
-              </div>
-              ${past
-    ? '<span class="badge rounded-pill text-bg-secondary">Прошла</span>'
-    : `<button class="btn btn-sm btn-outline-danger flex-shrink-0" type="button" data-cancel-booking="${b.id}">Отменить</button>`}
-            </div>
-          </article>`;
-      }).join('');
-    };
-
-    const render = () => {
-      const user = store.get('zc-user', null);
-      loginBox.classList.toggle('d-none', Boolean(user));
-      dashboard.classList.toggle('d-none', !user);
-      if (!user) return;
-      const initials = user.name.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-      $$('[data-user-name]').forEach((el) => { el.textContent = user.name; });
-      $$('[data-user-initials]').forEach((el) => { el.textContent = initials || '?'; });
-      $$('[data-user-phone]').forEach((el) => { el.textContent = formatPhone(user.phone); });
-      $$('[data-user-level]').forEach((el) => { el.textContent = user.level || 'новичок'; });
-      profileForm.elements.name.value = user.name;
-      profileForm.elements.phone.value = user.phone;
-      profileForm.elements.email.value = user.email || '';
-      profileForm.elements.level.value = user.level || 'новичок';
-      profileForm.elements.remind.checked = Boolean(user.remind);
-      profileForm.elements.news.checked = Boolean(user.news);
-      renderBookings();
-    };
-
-    loginForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!validate(loginForm)) return;
-      const saved = store.get('zc-user', null);
-      const user = {
-        level: 'новичок', remind: true, news: false, email: '',
-        ...(saved || {}),
-        name: loginForm.elements.name.value.trim(),
-        phone: loginForm.elements.phone.value.trim(),
-      };
-      store.set('zc-user', user);
-      loginForm.reset();
-      loginForm.classList.remove('was-validated');
-      render();
-      showToast('Добро пожаловать!', `${user.name}, вы вошли в личный кабинет.`);
-      $('[data-user-name]').setAttribute('tabindex', '-1');
-      $('[data-user-name]').focus();
-    });
-
-    $('#logoutBtn').addEventListener('click', () => {
-      store.remove('zc-user');
-      render();
-      showToast('Вы вышли', 'Записи сохранены — войдите снова, чтобы их увидеть.');
-      $('#login-name').focus();
-    });
-
-    profileForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!validate(profileForm)) return;
-      store.set('zc-user', {
-        ...store.get('zc-user', {}),
-        name: profileForm.elements.name.value.trim(),
-        phone: profileForm.elements.phone.value.trim(),
-        email: profileForm.elements.email.value.trim(),
-        level: profileForm.elements.level.value,
-        remind: profileForm.elements.remind.checked,
-        news: profileForm.elements.news.checked,
-      });
-      profileForm.classList.remove('was-validated');
-      render();
-      showToast('Профиль сохранён', 'Изменения применены.');
-    });
-
-    $('#bookingsList').addEventListener('click', (event) => {
-      const btn = event.target.closest('[data-cancel-booking]');
-      if (!btn) return;
-      const id = Number(btn.dataset.cancelBooking);
-      store.set('zc-bookings', store.get('zc-bookings', []).filter((b) => b.id !== id));
-      renderBookings();
-      showToast('Запись отменена', 'Если передумаете — запишитесь снова в пару кликов.');
-    });
-
-    $('#freezeBtn').addEventListener('click', () => {
-      showToast('Заявка на заморозку отправлена', 'Администратор подтвердит заморозку абонемента в течение дня.');
-    });
-
-    render();
   }
 
   /* ================= Анимации ================= */

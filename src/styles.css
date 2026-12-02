@@ -1,0 +1,194 @@
+/* Стили React-компонентов «Зацепа». Цвета берутся из переменных custom.css и Bootstrap,
+   поэтому всё автоматически работает в светлой и тёмной теме. */
+
+:root {
+  --zc-chart-bar: var(--zc-orange);
+  --zc-load-low: #2e9e6a;
+  --zc-load-mid: #e0a400;
+  --zc-load-high: #d93a2b;
+}
+[data-bs-theme="dark"] {
+  --zc-chart-bar: #ff7d4d;
+  --zc-load-low: #3ec486;
+  --zc-load-mid: #f5c518;
+  --zc-load-high: #ff6b5c;
+}
+
+/* ---------- Анимации ---------- */
+@keyframes zc-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes zc-bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes zc-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes zc-toast-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.zc-fade-in { animation: zc-fade-in .35s ease both; }
+.zc-price-anim { display: inline-block; animation: zc-fade-in .3s ease both; }
+
+/* ---------- Шапка: корзина ---------- */
+.zc-cart-badge {
+  position: absolute; top: -.15rem; right: -.25rem;
+  min-width: 1.25rem; padding: .25em .45em; font-size: .7rem;
+  border: 2px solid var(--bs-body-bg);
+}
+.zc-cart-badge.is-bumping { animation: zc-bump .45s ease; }
+[data-island="cart-button"] { display: inline-flex; }
+
+/* ---------- Тосты ---------- */
+.zc-toasts { z-index: 1090; }
+.zc-toast { animation: zc-toast-in .3s ease both; transition: opacity .25s ease, transform .25s ease; }
+.zc-toast.is-leaving { opacity: 0; transform: translateX(24px); }
+
+/* ---------- Боковая корзина ---------- */
+.zc-drawer { width: min(440px, 100vw) !important; }
+.zc-drawer-footer { background: var(--bs-body-bg); }
+.zc-cart-list { display: grid; gap: 0; }
+.zc-cart-line { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--bs-border-color); }
+.zc-cart-line:first-child { padding-top: 0; }
+.zc-stepper { width: 128px; flex-wrap: nowrap; }
+.zc-stepper .form-control { padding-inline: .25rem; -moz-appearance: textfield; }
+.zc-stepper .form-control::-webkit-inner-spin-button,
+.zc-stepper .form-control::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.zc-summary { display: grid; gap: .4rem; }
+.zc-summary > div { display: flex; justify-content: space-between; gap: 1rem; }
+.zc-summary dt { font-weight: 500; }
+.zc-summary dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.zc-summary-total { padding-top: .6rem; margin-top: .2rem; border-top: 1px solid var(--bs-border-color); font-size: 1.15rem; }
+.zc-summary-total dt { font-weight: 800; }
+
+/* ---------- Карточки каталога: избранное и сравнение ---------- */
+.zc-card-tools { position: absolute; top: .75rem; right: .75rem; z-index: 3; display: flex; gap: .4rem; }
+.zc-tool {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--bs-border-color); background: var(--bs-body-bg); color: var(--bs-body-color);
+  box-shadow: 0 .25rem .75rem rgba(21, 23, 28, .1);
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.zc-tool:hover { transform: scale(1.08); }
+.zc-tool:focus-visible { outline: 3px solid var(--bs-focus-ring-color); outline-offset: 2px; }
+.zc-tool.is-active { background: var(--zc-inverse-bg); color: var(--zc-inverse-color); border-color: var(--zc-inverse-bg); }
+.zc-tool.is-fav { background: #e5383b; border-color: #e5383b; color: #fff; }
+.zc-tool.is-active i { animation: zc-pop .3s ease; }
+.card-featured .zc-tool:not(.is-active) { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .25); }
+
+/* ---------- Панель сравнения ---------- */
+.zc-compare-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+  background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color);
+  transform: translateY(110%); transition: transform .3s ease;
+}
+.zc-compare-bar.is-visible { transform: none; }
+.zc-chip-close { width: .5em; height: .5em; padding: .25em; }
+.zc-compare-table th:first-child { width: 160px; }
+.zc-compare-table thead th { vertical-align: top; min-width: 160px; }
+.zc-range { min-width: 260px; }
+.zc-range .form-range { min-width: 120px; }
+
+/* ---------- Диаграмма ---------- */
+.zc-chart { position: relative; }
+.zc-chart svg { display: block; overflow: visible; font-family: var(--bs-body-font-family); }
+.zc-chart-grid { stroke: var(--bs-border-color); stroke-width: 1; }
+.zc-chart-axis { fill: var(--bs-secondary-color); font-size: 11px; }
+.zc-chart-label { fill: var(--bs-body-color); font-size: 13px; font-weight: 600; }
+.zc-chart-value { fill: var(--bs-body-color); font-size: 13px; font-weight: 700; }
+.zc-chart-bar { fill: var(--zc-chart-bar); transition: opacity .15s ease; }
+.zc-chart-value.is-best { fill: var(--bs-success-text-emphasis); }
+.zc-chart-hit { fill: transparent; }
+.zc-chart-row { cursor: default; outline: none; }
+.zc-chart-row:hover .zc-chart-hit, .zc-chart-row.is-active .zc-chart-hit { fill: var(--bs-tertiary-bg); }
+.zc-chart-row:focus-visible .zc-chart-hit { stroke: var(--zc-orange); stroke-width: 2; }
+.zc-chart-tooltip { min-height: 1.5rem; margin: .25rem 0; color: var(--bs-body-color); }
+
+/* Ползунок в фирменном цвете (в Bootstrap он скомпилирован синим) */
+.form-range::-webkit-slider-thumb { background: var(--zc-orange); }
+.form-range::-moz-range-thumb { background: var(--zc-orange); }
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 .25rem var(--bs-focus-ring-color); }
+
+/* ---------- Подбор абонемента ---------- */
+.zc-option {
+  display: block; text-align: left; padding: 1rem 1.1rem;
+  border: 2px solid var(--bs-border-color); border-radius: 1rem;
+  background: var(--bs-body-bg); color: var(--bs-body-color);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.zc-option:hover { border-color: var(--zc-orange); transform: translateY(-2px); box-shadow: 0 .5rem 1.25rem rgba(21, 23, 28, .08); }
+.zc-option:focus-visible { outline: 3px solid var(--bs-focus-ring-color); outline-offset: 2px; }
+.zc-option.is-selected { border-color: var(--zc-orange); background: var(--bs-primary-bg-subtle); }
+.zc-mini-bar { height: .45rem; border-radius: 999px; background: var(--bs-tertiary-bg); margin-top: .25rem; overflow: hidden; }
+.zc-mini-bar span { display: block; height: 100%; border-radius: 999px; background: var(--bs-secondary-color); transition: width .5s ease; }
+.zc-mini-bar span.is-best { background: var(--zc-orange); }
+.zc-quiz .progress-bar { transition: width .4s ease; }
+
+/* ---------- Карточки-переключатели (формат, оплата) ---------- */
+.zc-option-label {
+  display: block; padding: .85rem 1rem; cursor: pointer;
+  border: 2px solid var(--bs-border-color); border-radius: .9rem;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.zc-option-label:hover { border-color: var(--zc-orange); }
+.btn-check:checked + .zc-option-label { border-color: var(--zc-orange); background: var(--bs-primary-bg-subtle); }
+.btn-check:focus-visible + .zc-option-label { outline: 3px solid var(--bs-focus-ring-color); outline-offset: 2px; }
+.zc-included summary { cursor: pointer; }
+
+/* ---------- Дата и время ---------- */
+.zc-days { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .35rem; scroll-snap-type: x proximity; }
+.zc-day {
+  display: grid; justify-items: center; min-width: 4.1rem; padding: .5rem .4rem; cursor: pointer;
+  border: 2px solid var(--bs-border-color); border-radius: .9rem; line-height: 1.15; scroll-snap-align: start;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.zc-day strong { font-size: 1.25rem; }
+.zc-day small { font-size: .72rem; color: var(--bs-secondary-color); }
+.zc-day.is-weekend small:first-child { color: var(--zc-orange-dark); font-weight: 700; }
+.zc-day:hover { border-color: var(--zc-orange); }
+.btn-check:checked + .zc-day { border-color: var(--zc-orange); background: var(--zc-orange); color: #fff; }
+.btn-check:checked + .zc-day small { color: rgba(255, 255, 255, .85); }
+.btn-check:disabled + .zc-day { opacity: .4; cursor: not-allowed; }
+.btn-check:focus-visible + .zc-day,
+.btn-check:focus-visible + .zc-slot { outline: 3px solid var(--bs-focus-ring-color); outline-offset: 2px; }
+
+.zc-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .5rem; }
+.zc-slot {
+  display: grid; gap: .3rem; padding: .6rem .75rem; cursor: pointer; height: 100%;
+  border: 2px solid var(--bs-border-color); border-radius: .8rem;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.zc-slot small { font-size: .72rem; color: var(--bs-secondary-color); line-height: 1.2; }
+.zc-slot:hover { border-color: var(--zc-orange); }
+.btn-check:checked + .zc-slot { border-color: var(--zc-orange); background: var(--bs-primary-bg-subtle); }
+.btn-check:disabled + .zc-slot { opacity: .45; cursor: not-allowed; text-decoration: line-through; text-decoration-color: var(--bs-secondary-color); }
+.zc-load { display: block; height: .35rem; border-radius: 999px; background: var(--bs-tertiary-bg); overflow: hidden; }
+.zc-load span { display: block; height: 100%; border-radius: 999px; }
+.zc-slot.is-low .zc-load span, .zc-dot.is-low { background: var(--zc-load-low); }
+.zc-slot.is-mid .zc-load span, .zc-dot.is-mid { background: var(--zc-load-mid); }
+.zc-slot.is-high .zc-load span, .zc-dot.is-high { background: var(--zc-load-high); }
+.zc-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; vertical-align: middle; }
+
+.zc-success-icon {
+  display: inline-grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%;
+  background: var(--bs-success); color: #fff; font-size: 2.4rem; animation: zc-pop .45s ease both;
+}
+
+/* ---------- Личный кабинет ---------- */
+.zc-avatar {
+  display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%;
+  background: var(--zc-orange); color: #fff; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 1.4rem;
+}
+.zc-avatar .bi { font-size: 2rem; }
+.zc-stat { height: 100%; padding: 1rem 1.15rem; border-radius: 1rem; background: var(--zc-chalk); display: grid; gap: .15rem; }
+.zc-stat small { color: var(--bs-secondary-color); font-weight: 600; }
+.zc-stat strong { font-size: 1.15rem; }
+.zc-order.is-cancelled { opacity: .7; }
+.zc-strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; margin-bottom: .2rem; }
+.zc-strength span { height: .3rem; border-radius: 999px; background: var(--bs-tertiary-bg); transition: background-color .2s ease; }
+.zc-auth-switch .nav-link { border: 0; }
+
+@media (max-width: 991.98px) {
+  .account-nav { flex-wrap: nowrap; overflow-x: auto; }
+  .account-nav .nav-link { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zc-fade-in, .zc-price-anim, .zc-toast, .zc-success-icon, .zc-cart-badge.is-bumping, .zc-tool.is-active i { animation: none !important; }
+  .zc-compare-bar, .zc-option, .zc-tool { transition: none !important; }
+}

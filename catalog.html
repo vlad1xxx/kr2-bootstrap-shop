@@ -8,13 +8,12 @@
   <meta name="theme-color" content="#15171c">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-  <!-- Bootstrap 5.3.8 и иконки подключены локально (папка vendor/) -->
-  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <!-- Собственные стили подключаются после Bootstrap -->
-  <link rel="stylesheet" href="css/custom.css">
-  <!-- Тема ставится до отрисовки, чтобы не было «вспышки» светлой темы -->
-  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" vite-ignore>
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css" vite-ignore>
+
+  <link rel="stylesheet" href="css/custom.css" vite-ignore>
+
+  <script src="js/theme.js" vite-ignore></script>
 </head>
 <body>
 
@@ -90,6 +89,7 @@
           <button class="btn btn-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Тёмная тема">
             <i class="bi bi-moon-stars" aria-hidden="true"></i>
           </button>
+          <span data-island="cart-button"><a class="btn btn-icon" href="order.html" aria-label="Корзина" title="Корзина"><i class="bi bi-bag" aria-hidden="true"></i></a></span>
           <a class="btn btn-icon" href="account.html" aria-label="Личный кабинет" title="Личный кабинет">
             <i class="bi bi-person" aria-hidden="true"></i>
           </a>
@@ -156,11 +156,15 @@
         </div>
       </div>
 
-      <p class="text-body-secondary mb-4">Найдено предложений: <strong id="catalogCount">17</strong></p>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <p class="text-body-secondary mb-0">Найдено предложений: <strong id="catalogCount">17</strong></p>
+        <p class="small text-body-secondary mb-0"><i class="bi bi-heart me-1" aria-hidden="true"></i>— в избранное, <i class="bi bi-bar-chart-line mx-1" aria-hidden="true"></i>— сравнить до 4 услуг на графиках</p>
+      </div>
 
       <div class="row g-4" id="catalogGrid">
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="single training" data-price="2400" data-order="0">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="intro"></div>
             <div class="card-img-wrap">
               <img src="images/intro-1.svg" class="card-img-top" alt="" width="900" height="600">
               <span class="badge text-bg-success">Новичкам</span>
@@ -179,6 +183,7 @@
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="intro">Записаться</button>
                   <a class="btn btn-outline-secondary" href="product.html">Подробнее</a>
+                  <span data-island="card-add" data-id="intro"></span>
                 </div>
               </div>
             </div>
@@ -186,6 +191,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="single" data-price="1200" data-order="1">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="single"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-secondary align-self-start mb-3">Разовое</span>
@@ -200,7 +206,7 @@
                 <p class="price mb-3">1&nbsp;200&nbsp;₽ <small>/ день</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="single">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=single">Купить онлайн</a>
+                  <span data-island="card-add" data-id="single"><a class="btn btn-outline-secondary" href="order.html?service=single">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -208,6 +214,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="single" data-price="900" data-order="2">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="single-morning"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-warning align-self-start mb-3">Утро −25%</span>
@@ -222,7 +229,7 @@
                 <p class="price mb-3">900&nbsp;₽ <small>/ визит</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="single-morning">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=single-morning">Купить онлайн</a>
+                  <span data-island="card-add" data-id="single-morning"><a class="btn btn-outline-secondary" href="order.html?service=single-morning">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -230,6 +237,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="subs" data-price="6400" data-order="3">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="sub-8"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-primary align-self-start mb-3">Выгодно</span>
@@ -244,7 +252,7 @@
                 <p class="price mb-3">6&nbsp;400&nbsp;₽ <small>/ 60 дней</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="sub-8">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=sub-8">Купить онлайн</a>
+                  <span data-island="card-add" data-id="sub-8"><a class="btn btn-outline-secondary" href="order.html?service=sub-8">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -252,6 +260,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="subs" data-price="7900" data-order="4">
           <article class="card h-100 card-featured shadow card-hover">
+            <div data-island="card-tools" data-id="sub-month"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-warning align-self-start mb-3">Хит продаж</span>
@@ -266,7 +275,7 @@
                 <p class="price mb-3">7&nbsp;900&nbsp;₽ <small>/ 30 дней</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="sub-month">Записаться</button>
-                  <a class="btn btn-outline-light" href="order.html?service=sub-month">Купить онлайн</a>
+                  <span data-island="card-add" data-id="sub-month"><a class="btn btn-outline-light" href="order.html?service=sub-month">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -274,6 +283,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="subs" data-price="4900" data-order="5">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="sub-morning"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-info align-self-start mb-3">До 16:00</span>
@@ -288,7 +298,7 @@
                 <p class="price mb-3">4&nbsp;900&nbsp;₽ <small>/ 30 дней</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="sub-morning">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=sub-morning">Купить онлайн</a>
+                  <span data-island="card-add" data-id="sub-morning"><a class="btn btn-outline-secondary" href="order.html?service=sub-morning">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -296,6 +306,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="subs" data-price="5500" data-order="6">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="sub-student"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-info align-self-start mb-3">Студентам</span>
@@ -310,7 +321,7 @@
                 <p class="price mb-3">5&nbsp;500&nbsp;₽ <small>/ 30 дней</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="sub-student">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=sub-student">Купить онлайн</a>
+                  <span data-island="card-add" data-id="sub-student"><a class="btn btn-outline-secondary" href="order.html?service=sub-student">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -318,6 +329,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="subs" data-price="59000" data-order="7">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="sub-year"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-danger align-self-start mb-3">−38%</span>
@@ -332,7 +344,7 @@
                 <p class="price mb-3">59&nbsp;000&nbsp;₽ <small>/ 365 дней</small> <span class="price-old small ms-1">94&nbsp;800&nbsp;₽</span></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="sub-year">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=sub-year">Купить онлайн</a>
+                  <span data-island="card-add" data-id="sub-year"><a class="btn btn-outline-secondary" href="order.html?service=sub-year">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -340,6 +352,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="training" data-price="3500" data-order="8">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="personal"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-dark align-self-start mb-3">Индивидуально</span>
@@ -354,7 +367,7 @@
                 <p class="price mb-3">3&nbsp;500&nbsp;₽ <small>/ 60 минут</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="personal">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=personal">Купить онлайн</a>
+                  <span data-island="card-add" data-id="personal"><a class="btn btn-outline-secondary" href="order.html?service=personal">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -362,6 +375,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="training" data-price="9600" data-order="9">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="group-start"></div>
             <div class="card-img-wrap">
               <img src="images/intro-2.svg" class="card-img-top" alt="" width="900" height="600">
               <span class="badge text-bg-success">Новичкам</span>
@@ -379,7 +393,7 @@
                 <p class="price mb-3">9&nbsp;600&nbsp;₽ <small>/ 8 занятий</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="group-start">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=group-start">Купить онлайн</a>
+                  <span data-island="card-add" data-id="group-start"><a class="btn btn-outline-secondary" href="order.html?service=group-start">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -387,6 +401,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="training" data-price="11200" data-order="10">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="group-tech"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-primary align-self-start mb-3">Продолжающим</span>
@@ -401,7 +416,7 @@
                 <p class="price mb-3">11&nbsp;200&nbsp;₽ <small>/ 8 занятий</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="group-tech">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=group-tech">Купить онлайн</a>
+                  <span data-island="card-add" data-id="group-tech"><a class="btn btn-outline-secondary" href="order.html?service=group-tech">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -409,6 +424,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="training" data-price="14900" data-order="11">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="lead-course"></div>
             <div class="card-img-wrap">
               <img src="images/intro-3.svg" class="card-img-top" alt="" width="900" height="600">
               <span class="badge text-bg-primary">Новинка</span>
@@ -426,7 +442,7 @@
                 <p class="price mb-3">14&nbsp;900&nbsp;₽ <small>/ 4 занятия</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="lead-course">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=lead-course">Купить онлайн</a>
+                  <span data-island="card-add" data-id="lead-course"><a class="btn btn-outline-secondary" href="order.html?service=lead-course">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -434,6 +450,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="kids" data-price="0" data-order="12">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="kids-trial"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-success align-self-start mb-3">Бесплатно</span>
@@ -448,7 +465,7 @@
                 <p class="price mb-3">Бесплатно <small>/ 60 минут</small></p>
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="kids-trial">Записаться</button>
-                  <a class="btn btn-outline-secondary" href="order.html?service=kids-trial">Купить онлайн</a>
+                  <span data-island="card-add" data-id="kids-trial"><a class="btn btn-outline-secondary" href="order.html?service=kids-trial">Купить онлайн</a></span>
                 </div>
               </div>
             </div>
@@ -456,6 +473,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="kids" data-price="7200" data-order="13">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="kids-5"></div>
             <div class="card-img-wrap">
               <img src="images/hall-kids.svg" class="card-img-top" alt="" width="900" height="600">
               <span class="badge text-bg-warning">5–7 лет</span>
@@ -474,6 +492,7 @@
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="kids-5">Записаться</button>
                   <a class="btn btn-outline-secondary" href="kids.html#sections">Подробнее</a>
+                  <span data-island="card-add" data-id="kids-5"></span>
                 </div>
               </div>
             </div>
@@ -481,6 +500,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="kids" data-price="8000" data-order="14">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="kids-8"></div>
             
             <div class="card-body p-4 d-flex flex-column">
               <span class="badge text-bg-warning align-self-start mb-3">8–14 лет</span>
@@ -496,6 +516,7 @@
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="kids-8">Записаться</button>
                   <a class="btn btn-outline-secondary" href="kids.html#sections">Подробнее</a>
+                  <span data-island="card-add" data-id="kids-8"></span>
                 </div>
               </div>
             </div>
@@ -503,6 +524,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="kids events" data-price="18000" data-order="15">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="birthday"></div>
             <div class="card-img-wrap">
               <img src="images/birthday.svg" class="card-img-top" alt="" width="900" height="600">
               <span class="badge text-bg-danger">Праздник</span>
@@ -521,6 +543,7 @@
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="birthday">Записаться</button>
                   <a class="btn btn-outline-secondary" href="kids.html#birthday">Подробнее</a>
+                  <span data-island="card-add" data-id="birthday"></span>
                 </div>
               </div>
             </div>
@@ -528,6 +551,7 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4 catalog-item" data-category="events" data-price="1500" data-order="16">
           <article class="card h-100 shadow-sm card-hover">
+            <div data-island="card-tools" data-id="competition"></div>
             <div class="card-img-wrap">
               <img src="images/events.svg" class="card-img-top" alt="" width="900" height="600">
               <span class="badge text-bg-primary">29 ноября</span>
@@ -546,6 +570,7 @@
                 <div class="d-flex flex-wrap gap-2">
                   <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#quickBookModal" data-service="competition">Записаться</button>
                   <a class="btn btn-outline-secondary" href="kids.html#competitions">Подробнее</a>
+                  <span data-island="card-add" data-id="competition"></span>
                 </div>
               </div>
             </div>
@@ -617,6 +642,7 @@
         </div>
       </div>
     </section>
+    <div data-island="compare-bar"></div>
   </main>
 
   <footer class="site-footer pt-5 pb-4">
@@ -756,7 +782,8 @@
     </div>
   </div>
 
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" vite-ignore></script>
+  <script src="js/main.js" vite-ignore></script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

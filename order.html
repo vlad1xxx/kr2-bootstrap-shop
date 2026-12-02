@@ -9,12 +9,12 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <!-- Bootstrap 5.3.8 и иконки подключены локально (папка vendor/) -->
-  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" vite-ignore>
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css" vite-ignore>
   <!-- Собственные стили подключаются после Bootstrap -->
-  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/custom.css" vite-ignore>
   <!-- Тема ставится до отрисовки, чтобы не было «вспышки» светлой темы -->
-  <script src="js/theme.js"></script>
+  <script src="js/theme.js" vite-ignore></script>
 </head>
 <body>
 
@@ -90,6 +90,7 @@
           <button class="btn btn-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Тёмная тема">
             <i class="bi bi-moon-stars" aria-hidden="true"></i>
           </button>
+          <span data-island="cart-button"><a class="btn btn-icon" href="order.html" aria-label="Корзина" title="Корзина"><i class="bi bi-bag" aria-hidden="true"></i></a></span>
           <a class="btn btn-icon" href="account.html" aria-label="Личный кабинет" title="Личный кабинет">
             <i class="bi bi-person" aria-hidden="true"></i>
           </a>
@@ -115,232 +116,17 @@
           <div class="col-12 col-lg-8">
             <p class="eyebrow text-warning mb-2">Онлайн-запись</p>
             <h1 class="display-5 mb-3">Запись и бронирование</h1>
-            <p class="lead mb-0">Выберите услугу, дату и время — администратор подтвердит запись звонком или в мессенджере. Оплата на месте или по ссылке.</p>
+            <p class="lead mb-0">Проверьте корзину, выберите день и время по загруженности зала — и оформите заказ. Оплата на месте или онлайн.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="container py-5">
-      <div class="row g-4">
-        <div class="col-12 col-lg-8">
-          <div class="card shadow-sm border-0">
-            <div class="card-header bg-ink text-white p-4 border-0">
-              <h2 class="h4 mb-1">Форма записи</h2>
-              <p class="mb-0 small text-white-50">Поля со звёздочкой обязательны</p>
-            </div>
-
-            <div class="card-body p-4">
-              <div class="alert alert-info d-flex gap-2" role="alert">
-                <i class="bi bi-info-circle-fill flex-shrink-0" aria-hidden="true"></i>
-                <div class="small">Если вы ни разу не лазали, выберите <strong>вводное занятие</strong> — инструктор проведёт инструктаж и выдаст снаряжение.</div>
-              </div>
-
-              <form id="orderForm" class="needs-validation" novalidate
-                data-success-title="Вы записаны!"
-                data-success-text="{name}мы отправили подтверждение на почту. Администратор свяжется с вами, если понадобится уточнить детали.">
-
-                <!-- 1. Услуга -->
-                <fieldset class="mb-4">
-                  <legend class="h6 font-display mb-3"><span class="badge rounded-pill text-bg-dark me-2">1</span>Что бронируем</legend>
-                  <div class="row g-3">
-                    <div class="col-12">
-                      <label for="order-service" class="form-label">Услуга *</label>
-                      <select id="order-service" name="service" class="form-select" required>
-                        <option value="" selected disabled>Выберите услугу</option>
-                  <optgroup label="Посещения">
-                    <option value="intro" data-price="2400" data-gear="included">Вводное занятие «Первый зацеп» — 2&nbsp;400&nbsp;₽</option>
-                    <option value="single" data-price="1200">Разовое посещение — 1&nbsp;200&nbsp;₽</option>
-                    <option value="single-morning" data-price="900">Разовое утром (будни до 16:00) — 900&nbsp;₽</option>
-                  </optgroup>
-                  <optgroup label="Абонементы">
-                    <option value="sub-8" data-price="6400">8 посещений (действует 2 месяца) — 6&nbsp;400&nbsp;₽</option>
-                    <option value="sub-month" data-price="7900">Безлимит на месяц — 7&nbsp;900&nbsp;₽</option>
-                    <option value="sub-morning" data-price="4900">Утренний безлимит на месяц — 4&nbsp;900&nbsp;₽</option>
-                    <option value="sub-student" data-price="5500">Студенческий безлимит на месяц — 5&nbsp;500&nbsp;₽</option>
-                    <option value="sub-year" data-price="59000">Безлимит на год — 59&nbsp;000&nbsp;₽</option>
-                  </optgroup>
-                  <optgroup label="Тренировки">
-                    <option value="personal" data-price="3500">Персональная тренировка, 60 мин — 3&nbsp;500&nbsp;₽</option>
-                    <option value="group-start" data-price="9600">Группа «Старт», 8 занятий — 9&nbsp;600&nbsp;₽</option>
-                    <option value="group-tech" data-price="11200">Группа «Техника», 8 занятий — 11&nbsp;200&nbsp;₽</option>
-                    <option value="lead-course" data-price="14900">Курс нижней страховки, 4 занятия — 14&nbsp;900&nbsp;₽</option>
-                  </optgroup>
-                  <optgroup label="Детям и события">
-                    <option value="kids-trial" data-price="0" data-gear="included">Пробное детское занятие — бесплатно</option>
-                    <option value="kids-5" data-price="7200" data-gear="included">Детская секция 5–7 лет, месяц — 7&nbsp;200&nbsp;₽</option>
-                    <option value="kids-8" data-price="8000" data-gear="included">Детская секция 8–14 лет, месяц — 8&nbsp;000&nbsp;₽</option>
-                    <option value="birthday" data-price="24000" data-gear="included">День рождения «Приключение» — 24&nbsp;000&nbsp;₽</option>
-                    <option value="competition" data-price="1500">Участие в «Зацеп Open» — 1&nbsp;500&nbsp;₽</option>
-                  </optgroup>
-                      </select>
-                      <div class="invalid-feedback">Выберите услугу.</div>
-                    </div>
-
-                    <div class="col-12">
-                      <span class="form-label d-block">Ваш опыт</span>
-                      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Уровень подготовки">
-                        <input type="radio" class="btn-check" name="level" id="level-new" value="new" checked>
-                        <label class="btn btn-outline-dark btn-sm" for="level-new">Впервые</label>
-                        <input type="radio" class="btn-check" name="level" id="level-some" value="some">
-                        <label class="btn btn-outline-dark btn-sm" for="level-some">Лазал(а) пару раз</label>
-                        <input type="radio" class="btn-check" name="level" id="level-pro" value="pro">
-                        <label class="btn btn-outline-dark btn-sm" for="level-pro">Лазаю регулярно</label>
-                        <input type="radio" class="btn-check" name="level" id="level-lead" value="lead">
-                        <label class="btn btn-outline-dark btn-sm" for="level-lead">Есть допуск к страховке</label>
-                      </div>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <!-- 2. Дата и время -->
-                <fieldset class="mb-4">
-                  <legend class="h6 font-display mb-3"><span class="badge rounded-pill text-bg-dark me-2">2</span>Когда</legend>
-                  <div class="row g-3">
-                    <div class="col-12 col-md-5">
-                      <label for="order-date" class="form-label">Дата *</label>
-                      <input id="order-date" name="date" type="date" class="form-control" required>
-                      <div class="invalid-feedback">Выберите дату не раньше сегодняшней.</div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                      <label for="order-time" class="form-label">Время *</label>
-                      <select id="order-time" name="time" class="form-select" required>
-                        <option value="" selected disabled>—:—</option>
-                        <option>07:00</option><option>08:30</option><option>10:00</option><option>11:00</option><option>12:30</option><option>14:00</option><option>15:00</option><option>16:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>20:30</option><option>21:30</option>
-                      </select>
-                      <div class="invalid-feedback">Выберите время.</div>
-                    </div>
-                    <div class="col-12 col-md-3">
-                      <label for="order-people" class="form-label">Человек</label>
-                      <div class="input-group">
-                        <button class="btn btn-outline-secondary" type="button" data-step="-1" aria-label="Меньше участников"><i class="bi bi-dash" aria-hidden="true"></i></button>
-                        <input id="order-people" name="people" type="number" class="form-control text-center" value="1" min="1" max="10" inputmode="numeric">
-                        <button class="btn btn-outline-secondary" type="button" data-step="1" aria-label="Больше участников"><i class="bi bi-plus" aria-hidden="true"></i></button>
-                      </div>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <!-- 3. Прокат -->
-                <fieldset class="mb-4">
-                  <legend class="h6 font-display mb-3"><span class="badge rounded-pill text-bg-dark me-2">3</span>Прокат снаряжения</legend>
-                  <div id="rentalIncluded" class="alert alert-success py-2 small d-none" role="status">
-                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Для выбранной услуги снаряжение уже включено в стоимость.
-                  </div>
-                  <div class="row g-2">
-                    <div class="col-12 col-md-4">
-                      <div class="form-check border rounded-3 p-3 ps-5 h-100">
-                        <input class="form-check-input" type="checkbox" name="rental" value="shoes" id="rent-shoes" data-price="300">
-                        <label class="form-check-label" for="rent-shoes">Скальные туфли<br><small class="text-body-secondary">300&nbsp;₽</small></label>
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                      <div class="form-check border rounded-3 p-3 ps-5 h-100">
-                        <input class="form-check-input" type="checkbox" name="rental" value="harness" id="rent-harness" data-price="200">
-                        <label class="form-check-label" for="rent-harness">Страховочная система<br><small class="text-body-secondary">200&nbsp;₽</small></label>
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                      <div class="form-check border rounded-3 p-3 ps-5 h-100">
-                        <input class="form-check-input" type="checkbox" name="rental" value="chalk" id="rent-chalk" data-price="100">
-                        <label class="form-check-label" for="rent-chalk">Магнезия<br><small class="text-body-secondary">100&nbsp;₽</small></label>
-                      </div>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <!-- 4. Контакты -->
-                <fieldset class="mb-4">
-                  <legend class="h6 font-display mb-3"><span class="badge rounded-pill text-bg-dark me-2">4</span>Контакты</legend>
-                  <div class="row g-3">
-                    <div class="col-12 col-md-6">
-                      <label for="order-name" class="form-label">Имя и фамилия *</label>
-                      <input id="order-name" name="name" type="text" class="form-control" autocomplete="name" minlength="2" required>
-                      <div class="invalid-feedback">Укажите имя.</div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label for="order-email" class="form-label">E-mail *</label>
-                      <input id="order-email" name="email" type="email" class="form-control" autocomplete="email" placeholder="you@example.ru" required>
-                      <div class="invalid-feedback">Нужен корректный адрес — пришлём подтверждение.</div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label for="order-phone" class="form-label">Телефон *</label>
-                      <div class="input-group has-validation">
-                        <span class="input-group-text">+7</span>
-                        <input id="order-phone" name="phone" type="tel" class="form-control" placeholder="900 000-00-00" pattern="[0-9\s\-\(\)]{10,15}" autocomplete="tel-national" required>
-                        <div class="invalid-feedback">Укажите номер из 10 цифр.</div>
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label for="order-promo" class="form-label">Промокод</label>
-                      <div class="input-group">
-                        <input id="order-promo" name="promo" type="text" class="form-control text-uppercase" aria-describedby="promoFeedback">
-                        <button class="btn btn-outline-dark" type="button" id="promoApply">Применить</button>
-                      </div>
-                      <div id="promoFeedback" class="form-text">Например, ЗАЦЕП10 — скидка 10% на первое посещение.</div>
-                    </div>
-                    <div class="col-12">
-                      <label for="order-comment" class="form-label">Комментарий</label>
-                      <textarea id="order-comment" name="comment" class="form-control" rows="3" placeholder="Например: придём с ребёнком 12 лет, нужен размер туфель 38"></textarea>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <div class="d-grid gap-2 mb-4">
-                  <div class="form-check">
-                    <input id="order-rules" name="rules" class="form-check-input" type="checkbox" required>
-                    <label class="form-check-label" for="order-rules">
-                      Я ознакомлен(а) с <a href="#" data-bs-toggle="modal" data-bs-target="#rulesModal">правилами посещения скалодрома</a> *
-                    </label>
-                    <div class="invalid-feedback">Подтвердите, что прочитали правила.</div>
-                  </div>
-                  <div class="form-check">
-                    <input id="order-agree" name="agree" class="form-check-input" type="checkbox" required>
-                    <label class="form-check-label" for="order-agree">Согласен(на) на обработку персональных данных *</label>
-                    <div class="invalid-feedback">Нужно согласие на обработку данных.</div>
-                  </div>
-                  <div class="form-check form-switch">
-                    <input id="order-news" name="news" class="form-check-input" type="checkbox" role="switch">
-                    <label class="form-check-label" for="order-news">Присылать анонсы соревнований и новых трасс</label>
-                  </div>
-                </div>
-
-                <div class="d-flex flex-column flex-sm-row gap-2">
-                  <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Записаться</button>
-                  <button class="btn btn-outline-secondary btn-lg" type="reset">Очистить</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <!-- Сводка заказа -->
-        <div class="col-12 col-lg-4">
-          <div class="summary-card d-grid gap-4">
-            <div class="card border-0 shadow-sm">
-              <div class="card-body p-4">
-                <h2 class="h5 mb-3">Ваша запись</h2>
-                <div class="summary-row"><span class="text-body-secondary">Услуга</span><span id="sumService" class="fw-semibold text-end">Не выбрано</span></div>
-                <div class="summary-row"><span class="text-body-secondary">Когда</span><span id="sumDate" class="fw-semibold text-end">—</span></div>
-                <div class="summary-row"><span class="text-body-secondary">Цена</span><span id="sumPrice" class="fw-semibold text-end">—</span></div>
-                <div class="summary-row"><span class="text-body-secondary">Прокат</span><span id="sumRental" class="fw-semibold text-end">—</span></div>
-                <div class="summary-row"><span class="text-body-secondary">Скидка</span><span id="sumDiscount" class="fw-semibold text-success text-end">—</span></div>
-                <hr>
-                <div class="summary-row align-items-baseline"><span class="fw-bold">Итого</span><span id="sumTotal" class="price">—</span></div>
-                <p class="small text-body-secondary mb-0 mt-2">Оплата на ресепшене картой, наличными или по СБП.</p>
-              </div>
-            </div>
-
-            <div class="card border-0 bg-chalk">
-              <div class="card-body p-4">
-                <h2 class="h6 mb-3">Нужна помощь?</h2>
-                <p class="small text-body-secondary">Позвоните — поможем выбрать услугу и удобное время.</p>
-                <a class="btn btn-dark w-100 mb-2" href="tel:+79642042976"><i class="bi bi-telephone me-2" aria-hidden="true"></i>+7 (964) 204-29-76</a>
-                <a class="btn btn-outline-dark w-100" href="#"><i class="bi bi-telegram me-2" aria-hidden="true"></i>Написать в Telegram</a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div data-island="checkout">
+        <noscript>
+          <div class="alert alert-warning">Для оформления заказа включите JavaScript или позвоните нам: <a href="tel:+79642042976">+7 (964) 204-29-76</a>.</div>
+        </noscript>
       </div>
     </section>
 
@@ -508,7 +294,8 @@
     </div>
   </div>
 
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" vite-ignore></script>
+  <script src="js/main.js" vite-ignore></script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
